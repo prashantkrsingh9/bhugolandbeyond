@@ -86,3 +86,24 @@ footer{background:#fff;border-top:1px solid var(--line)}
 .sechead h2{margin:0}
 .btn.small{padding:9px 14px;font-size:14px;border-radius:8px}
 .ca .fullnote{margin:8px 0 6px}
+/* note pages */
+.note-page{max-width:860px;padding-top:22px;padding-bottom:40px}
+.note-page h1{font-size:32px;line-height:1.2;margin:6px 0 10px}
+.note-page h2{font-size:23px;margin:32px 0 10px;color:var(--red-d)}
+.note-page h3{font-size:19px;margin:22px 0 8px}
+.note-page p,.note-page li{font-size:17px}
+.note-page li{margin:0 0 8px}
+.note-page .back{margin:0 0 10px;font-size:15px}
+.note-page .syl{background:#FEF2F2;border-left:4px solid var(--red);padding:10px 14px;border-radius:8px;font-size:15px}
+.note-page .tablebox{margin:12px 0}
+.note-page table{min-width:520px}
+.note-page th{background:#FEF2F2}
+.diagram{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram figcaption{color:var(--mut);font-size:14px;text-align:center;margin-top:6px}
+.note-page .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px 10px;margin:22px 0}
+.note-page .box h2{margin-top:16px}
+.srcline{color:var(--mut)}
+@media(max-width:560px){.note-page h1{font-size:26px}.note-page p,.note-page li{font-size:16px}}
+@media (max-width:640px){.note-page table{display:table;min-width:480px;font-size:14px}.note-page tbody{display:table-row-group}.note-page tr{display:table-row;padding:0}.note-page th,.note-page td{display:table-cell;padding:9px 10px;border-bottom:1px solid var(--line)}.note-page td:first-child{font-weight:inherit}.note-page .tablebox::after{content:"Swipe the table sideways to see all columns";display:block;font-size:12px;color:var(--mut);padding:6px 10px}}
+@media (max-width:640px){.diagram{overflow-x:auto}.diagram svg{min-width:640px}.diagram figcaption{text-align:left}.diagram figcaption::after{content:" · swipe sideways";}}

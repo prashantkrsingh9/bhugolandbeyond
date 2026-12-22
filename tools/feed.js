@@ -29,7 +29,7 @@ var BB_CONFIG = {
   }
   function fDate(d){return d?d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear():"";}
   function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:"";}
+  function safeUrl(u){u=(u||"").trim();return (/^https?:\/\//i.test(u)||/^notes\/[\w.-]+\.html$/.test(u))?u:"";}
   function img(u){
     var m=/\/d\/([\w-]{10,})/.exec(u||"")||/[?&]id=([\w-]{10,})/.exec(u||"");
     if(m&&/drive\.google|docs\.google/.test(u)) return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1600";
@@ -68,7 +68,7 @@ var BB_CONFIG = {
     return '<article class="ca"><div class="cameta"><span class="cadate">'+esc(fDate(o._d)||o.date)+'</span>'+(o.category?'<span class="cat">'+esc(o.category)+'</span>':'')+'</div>'+
       '<h3>'+esc(o.headline)+'</h3>'+(o.summary?'<p>'+esc(o.summary)+'</p>':'')+
       (full&&o["why it matters"]?'<p class="why"><b>Why it matters:</b> '+esc(o["why it matters"])+'</p>':'')+
-      (safeUrl(o["full note"])?'<p class="fullnote"><a class="btn small" href="'+esc(safeUrl(o["full note"]))+'" target="_blank" rel="noopener">Read full note</a></p>':'')+
+      (safeUrl(o["full note"])?'<p class="fullnote"><a class="btn small" href="'+esc(safeUrl(o["full note"]))+'"'+(/^notes\//.test(safeUrl(o["full note"]))?'':' target="_blank" rel="noopener"')+'>Read full note</a></p>':'')+
       (full&&src?'<p class="src"><a href="'+esc(src)+'" target="_blank" rel="noopener">Source</a></p>':'')+'</article>';
   }
   function mapItem(o){
