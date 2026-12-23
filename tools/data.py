@@ -54,3 +54,9 @@ MAP = {
  "n9":("NET only",[],"Maps, GIS, remote sensing and statistics. Not in the UPSC syllabus, though maps help in answers."),
  "n10":("High",["u11","u12","u13","u14","u15","u16","u17","u18","u19","u20"],"Shared, but UPSC Paper II goes much deeper."),
 }
+
+# Published note pages: syllabus section id -> [(title, page)]. Shown first in that section.
+NOTES = {
+ "n2":[("Introduction to Climatology","notes/climatology-introduction.html")],
+ "u2":[("Introduction to Climatology","notes/climatology-introduction.html")],
+}

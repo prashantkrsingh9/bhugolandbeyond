@@ -1,6 +1,6 @@
 import os, sys, html, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import NET, UPSC, MAP
+from data import NET, UPSC, MAP, NOTES
 OUT = sys.argv[1]
 YT = "https://www.youtube.com/results?search_query=Bhugol+%26+Beyond"
 NET_PDF = "https://ugcnetonline.in/NTA_All_R_Syllabus/80/Geography_English.pdf"
@@ -28,8 +28,13 @@ def page(title, active, body, desc):
 <span>Syllabus summarised from the official <a href="{NET_PDF}" target="_blank" rel="noopener">UGC NET</a> and <a href="{UPSC_URL}" target="_blank" rel="noopener">UPSC</a> documents. Always check the latest official notice. Not connected with NTA or UPSC.</span></div></footer>
 <script src="site.js"></script><script src="feed.js"></script></body></html>'''
 
-def topics_ul(ts):
-    return '<ul class="topics">' + "".join(f'<li><span>{e(t)}</span><span class="soon">Notes soon</span></li>' for t in ts) + '</ul>'
+def topics_ul(sid, ts):
+    done = "".join(f'<li><a href="{h}"><b>{e(t)}</b></a><a class="ready" href="{h}">Read notes →</a></li>' for t,h in NOTES.get(sid,[]))
+    return '<ul class="topics">' + done + "".join(f'<li><span>{e(t)}</span><span class="soon">Notes soon</span></li>' for t in ts) + '</ul>'
+
+def ready_tag(sid):
+    n = len(NOTES.get(sid,[]))
+    return f'<span class="tag note-ready">{n} note{"s" if n>1 else ""} ready</span>' if n else ""
 
 def lvl_class(l): return {"High":"hi","Partial":"pa","NET only":"no"}[l]
 
@@ -38,8 +43,8 @@ parts=[]
 for nid,num,title,ts in NET:
     lvl,us,note = MAP[nid]
     links = ", ".join(f'<a href="upsc.html#{u}">{e(upsc_sections[u][1])}</a>' for u in us) or "None"
-    parts.append(f'''<details class="unit" id="{nid}"><summary><span class="num">{num}</span><span class="ut">{e(title)}</span><span class="tag {lvl_class(lvl)}">{"UPSC overlap: " if lvl!="NET only" else ""}{lvl}</span><span class="count">{len(ts)} topics</span></summary>
-<div class="ubody"><p class="also"><b>Also in UPSC:</b> {links}</p><p class="note">{e(note)}</p>{topics_ul(ts)}</div></details>''')
+    parts.append(f'''<details class="unit" id="{nid}"><summary><span class="num">{num}</span><span class="ut">{e(title)}</span><span class="tag {lvl_class(lvl)}">{"UPSC overlap: " if lvl!="NET only" else ""}{lvl}</span>{ready_tag(nid)}<span class="count">{len(ts)} topics</span></summary>
+<div class="ubody"><p class="also"><b>Also in UPSC:</b> {links}</p><p class="note">{e(note)}</p>{topics_ul(nid,ts)}</div></details>''')
 net_body=f'''<section class="wrap head"><p class="kicker">UGC NET / JRF · Geography (code 80)</p><h1>UGC NET Geography syllabus</h1>
 <p class="lead">All 10 units, topic by topic. Each unit shows how much of it also appears in the UPSC Optional syllabus. Notes and videos are added topic by topic.</p>
 <label class="search"><span>Search topics</span><input type="search" placeholder="e.g. Köppen, Weber, monsoon" data-filter></label>
@@ -54,8 +59,8 @@ for paper,secs in UPSC:
         ns = rev.get(sid,[])
         links = ", ".join(f'<a href="net.html#{n}">{net_by[n][1]}: {e(net_by[n][2])}</a>' for n in ns) or "None"
         tag = '<span class="tag hi">Also in NET</span>' if ns else '<span class="tag no">UPSC only</span>'
-        parts.append(f'''<details class="unit" id="{sid}"><summary><span class="ut">{e(title)}</span>{tag}<span class="count">{len(ts)} topics</span></summary>
-<div class="ubody"><p class="also"><b>Also in NET:</b> {links}</p>{topics_ul(ts)}</div></details>''')
+        parts.append(f'''<details class="unit" id="{sid}"><summary><span class="ut">{e(title)}</span>{tag}{ready_tag(sid)}<span class="count">{len(ts)} topics</span></summary>
+<div class="ubody"><p class="also"><b>Also in NET:</b> {links}</p>{topics_ul(sid,ts)}</div></details>''')
 upsc_body=f'''<section class="wrap head"><p class="kicker">UPSC Civil Services Mains · Geography Optional</p><h1>UPSC Geography Optional syllabus</h1>
 <p class="lead">Paper I (Physical and Human Geography) and Paper II (Geography of India), section by section, with links to the matching UGC NET units.</p>
 <label class="search"><span>Search topics</span><input type="search" placeholder="e.g. coral reefs, SEZ, Rostow" data-filter></label>
