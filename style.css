@@ -107,3 +107,28 @@ footer{background:#fff;border-top:1px solid var(--line)}
 @media(max-width:560px){.note-page h1{font-size:26px}.note-page p,.note-page li{font-size:16px}}
 @media (max-width:640px){.note-page table{display:table;min-width:480px;font-size:14px}.note-page tbody{display:table-row-group}.note-page tr{display:table-row;padding:0}.note-page th,.note-page td{display:table-cell;padding:9px 10px;border-bottom:1px solid var(--line)}.note-page td:first-child{font-weight:inherit}.note-page .tablebox::after{content:"Swipe the table sideways to see all columns";display:block;font-size:12px;color:var(--mut);padding:6px 10px}}
 @media (max-width:640px){.diagram{overflow-x:auto}.diagram svg{min-width:640px}.diagram figcaption{text-align:left}.diagram figcaption::after{content:" · swipe sideways";}}
+/* geography notes: exam parts and diagrams */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.jump a{padding:10px 14px;border-radius:999px;border:1px solid #D6CBC6;background:#fff;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
+.part{color:#fff;border-radius:14px;padding:14px 20px;margin:44px 0 8px;scroll-margin-top:90px}
+.note-page .part h2{color:#fff;margin:0;font-size:25px}.note-page .part p{margin:4px 0 0;font-size:15px}
+.part.common{background:var(--red)}.part.net{background:#1E3A8A}.part.upsc{background:#14532D}
+.diagram.fit svg{min-width:0;max-width:520px;margin:0 auto}
+.diagram.fit{overflow-x:visible}.note-page .diagram.fit figcaption{text-align:center}.diagram.fit figcaption::after{content:none}
+.flow{display:flex;gap:26px;align-items:stretch;margin:4px 0}
+.flow>div{flex:1 1 0;position:relative;background:#FBF4F1;border:1px solid #E5D3CC;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.4}
+.flow b{display:block;color:var(--red-d);font-size:15.5px}
+.flow>div+div::before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:700;font-size:18px}
+.flow.plus>div+div::before{content:"+"}.flow.plus>div:last-child::before{content:"="}
+.timeline{list-style:none;margin:14px 0;padding:0 0 0 18px;border-left:3px solid var(--red)}
+.note-page .timeline>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 12px}
+.timeline>li::before{content:"";position:absolute;left:-26px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.timeline .when{display:block;font-size:14px;color:var(--red-d);font-weight:600}
+.timeline b.t{font-size:18px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:12px 0}
+.groups>div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:12px 16px}
+.note-page .groups h3{margin:0 0 6px;font-size:17px}.note-page .groups ul{margin:0;padding-left:18px}.note-page .groups li{font-size:15px;margin:0 0 5px}
+@media(max-width:640px){.flow{flex-direction:column}.flow>div+div::before{content:"↓";left:50%;top:-24px;transform:translateX(-50%)}}
+.note-page .tablebox.two table{min-width:0}
+@media(max-width:640px){.note-page .tablebox.two::after{content:none}}
+@media print{.top,footer,.back{display:none}.note-page .tablebox::after{content:none}.part,.diagram,.timeline>li,.groups>div,tr{break-inside:avoid}.part,h2,h3{break-after:avoid}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
