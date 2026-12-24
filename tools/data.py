@@ -57,6 +57,6 @@ MAP = {
 
 # Published note pages: syllabus section id -> [(title, page)]. Shown first in that section.
 NOTES = {
- "n2":[("Introduction to Climatology","notes/climatology-introduction.html")],
- "u2":[("Introduction to Climatology","notes/climatology-introduction.html")],
+ "n2":[("Introduction to Climatology","notes/climatology-introduction.html"),("Weather and Climate: Elements and Controls","notes/weather-and-climate.html")],
+ "u2":[("Introduction to Climatology","notes/climatology-introduction.html"),("Weather and Climate: Elements and Controls","notes/weather-and-climate.html")],
 }
