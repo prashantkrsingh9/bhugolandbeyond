@@ -2,7 +2,7 @@ import os, sys, html, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import NET, UPSC, MAP, NOTES, COVERED
 OUT = sys.argv[1]
-YT = "https://www.youtube.com/results?search_query=Bhugol+%26+Beyond"
+YT = "https://www.youtube.com/@bhugolandbeyond"
 NET_PDF = "https://ugcnetonline.in/NTA_All_R_Syllabus/80/Geography_English.pdf"
 UPSC_URL = "https://www.upsc.gov.in/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202026"
 e = html.escape
@@ -82,7 +82,7 @@ home=f'''<section class="hero"><div class="wrap herogrid"><div>
 <div class="tablebox"><table><thead><tr><th>UGC NET unit</th><th>Overlap</th><th>Matching UPSC sections</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="legend"><span class="tag hi">High</span> mostly the same topics <span class="tag pa">Partial</span> some shared topics <span class="tag no">NET only</span> not in UPSC</p></section>
 <section class="wrap block cards">
-<div class="card"><h3>Notes</h3><p>Short, exam-focused notes for each topic, with maps and diagrams. Coming topic by topic.</p></div>
+<a class="card cardlink" href="notes.html"><h3>Notes</h3><p>Short, exam-focused notes for each topic, with maps and diagrams. New topics added regularly.</p><span class="more">See all notes →</span></a>
 <div class="card"><h3>Videos</h3><p>Every topic gets a video on the Bhugol &amp; Beyond YouTube channel.</p><a href="{YT}" target="_blank" rel="noopener">Visit the channel →</a></div>
 <div class="card"><h3>Coming later</h3><p>Practice tests and other subjects, once the Geography notes are in place.</p></div></section>'''
 
@@ -103,4 +103,16 @@ maps_body='''<section class="wrap head"><p class="kicker">Maps for revision</p><
 <section class="wrap list"><div class="mapgrid" id="maps-page"><p class="feedmsg">Loading…</p></div></section>'''
 open(os.path.join(OUT,"current-affairs.html"),"w").write(page("Daily current affairs · Bhugol & Beyond","current-affairs.html",ca_body,"Daily current affairs for UGC NET, UPSC and state PSC exams."))
 open(os.path.join(OUT,"maps.html"),"w").write(page("Maps · Bhugol & Beyond","maps.html",maps_body,"Maps for places in the news and geography syllabus topics."))
+# Notes index page: every published note once, in the order first listed in NOTES.
+seen={}
+for sid,items in NOTES.items():
+    for t,h in items:
+        ex = "UGC NET" if sid.startswith("n") else "UPSC Optional"
+        seen.setdefault(h,[t,[]])
+        if ex not in seen[h][1]: seen[h][1].append(ex)
+items="".join(f'<li><a href="{h}"><b>{e(t)}</b></a><span class="ex">{" · ".join(ex)}</span><a class="ready" href="{h}">Read notes →</a></li>' for h,(t,ex) in seen.items())
+notes_body=f'''<section class="wrap head"><p class="kicker">Geography notes</p><h1>Notes</h1>
+<p class="lead">All published notes, topic by topic. Each note is marked for the exam it serves. To see what is coming next, open the <a href="net.html">UGC NET</a> or <a href="upsc.html">UPSC Optional</a> syllabus.</p></section>
+<section class="wrap list"><h2 class="paper">Climatology</h2><ul class="topics notelist">{items}</ul></section>'''
+open(os.path.join(OUT,"notes.html"),"w").write(page("Notes · Bhugol & Beyond","notes.html",notes_body,"All published Geography notes for UGC NET and UPSC Optional."))
 print(n_net, n_upsc)

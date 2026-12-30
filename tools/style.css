@@ -133,3 +133,8 @@ footer{background:#fff;border-top:1px solid var(--line)}
 .note-page .tablebox.two table{min-width:0}
 @media(max-width:640px){.note-page .tablebox.two::after{content:none}}
 @media print{.top,footer,.back{display:none}.note-page .tablebox::after{content:none}.part,.diagram,.timeline>li,.groups>div,tr{break-inside:avoid}.part,h2,h3{break-after:avoid}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* clickable cards and notes index */
+a.cardlink{display:block;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+a.cardlink:hover{border-color:var(--red);box-shadow:0 4px 14px rgba(185,28,28,.08);color:inherit}
+a.cardlink .more{color:var(--red);text-decoration:underline}
+.notelist li{align-items:center;flex-wrap:wrap}.notelist .ex{color:var(--mut);font-size:14px;margin-left:auto;margin-right:12px}

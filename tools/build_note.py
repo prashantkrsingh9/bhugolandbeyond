@@ -4,7 +4,7 @@ Body file: first line '<!-- title: ... | desc: ... -->', then article HTML.
 Add ' | section: net.html' after desc to list the note under UGC NET instead of Current affairs.
 '<!-- svg: name -->' lines are replaced by tools/notes_src/<name>.svg."""
 import os, re, sys, html
-YT = "https://www.youtube.com/results?search_query=Bhugol+%26+Beyond"  # keep same as build.py
+YT = "https://www.youtube.com/@bhugolandbeyond"  # keep same as build.py
 
 src = sys.argv[1]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
