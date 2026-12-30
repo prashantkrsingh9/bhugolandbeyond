@@ -60,3 +60,9 @@ NOTES = {
  "n2":[("Introduction to Climatology","notes/climatology-introduction.html"),("Weather and Climate: Elements and Controls","notes/weather-and-climate.html"),("The Atmosphere: Origin, Composition and Structure","notes/atmosphere-composition-structure.html"),("Insolation and Heat Budget","notes/insolation-heat-budget.html")],
  "u2":[("Introduction to Climatology","notes/climatology-introduction.html"),("Weather and Climate: Elements and Controls","notes/weather-and-climate.html"),("The Atmosphere: Origin, Composition and Structure","notes/atmosphere-composition-structure.html"),("Insolation and Heat Budget","notes/insolation-heat-budget.html")],
 }
+
+# Syllabus topics already covered by a page in NOTES: hidden from the "Notes soon" list.
+COVERED = {
+ "n2":["Composition and structure of the atmosphere","Insolation and heat budget"],
+ "u2":["Heat budget"],
+}

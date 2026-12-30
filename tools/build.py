@@ -1,6 +1,6 @@
 import os, sys, html, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import NET, UPSC, MAP, NOTES
+from data import NET, UPSC, MAP, NOTES, COVERED
 OUT = sys.argv[1]
 YT = "https://www.youtube.com/results?search_query=Bhugol+%26+Beyond"
 NET_PDF = "https://ugcnetonline.in/NTA_All_R_Syllabus/80/Geography_English.pdf"
@@ -30,7 +30,7 @@ def page(title, active, body, desc):
 
 def topics_ul(sid, ts):
     done = "".join(f'<li><a href="{h}"><b>{e(t)}</b></a><a class="ready" href="{h}">Read notes →</a></li>' for t,h in NOTES.get(sid,[]))
-    return '<ul class="topics">' + done + "".join(f'<li><span>{e(t)}</span><span class="soon">Notes soon</span></li>' for t in ts) + '</ul>'
+    return '<ul class="topics">' + done + "".join(f'<li><span>{e(t)}</span><span class="soon">Notes soon</span></li>' for t in ts if t not in COVERED.get(sid,[])) + '</ul>'
 
 def ready_tag(sid):
     n = len(NOTES.get(sid,[]))
