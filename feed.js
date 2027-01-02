@@ -1,5 +1,5 @@
-/* Bhugol & Beyond: reads Current affairs and Maps from Google Sheets published as CSV.
-   To connect: paste each "Publish to web" CSV link between the quotes below. */
+/* Bhugol & Beyond: Current affairs = current-affairs.json (entries published with each note) + the Google Sheet.
+   Maps = Google Sheet. To connect a sheet: paste its "Publish to web" CSV link between the quotes below. */
 var BB_CONFIG = {
   currentAffairsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSzvQZtuMLBVMks70Eqjxmc0qPbjNQ0gSUukQZPUiFDglYoL24K82koVQsEfNJO2kTfWyEgFTHLbRWi/pub?gid=1151918036&single=true&output=csv",
   mapsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSzvQZtuMLBVMks70Eqjxmc0qPbjNQ0gSUukQZPUiFDglYoL24K82koVQsEfNJO2kTfWyEgFTHLbRWi/pub?gid=1755294415&single=true&output=csv"
@@ -39,20 +39,40 @@ var BB_CONFIG = {
     if(!url) return Promise.resolve(null);
     return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseCSV).catch(function(){return "error";});
   }
+  function fetchSite(){
+    return fetch("current-affairs.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(a){return Array.isArray(a)?a:[];}).catch(function(){return [];});
+  }
+  /* The same item in both places (same note page or same headline) is shown once; the website entry wins. */
+  function keys(o){
+    var m=/notes\/([\w.-]+\.html)/.exec(o["full note"]||""),k=["h:"+String(o.headline||"").trim().toLowerCase()];
+    if(m)k.push("n:"+m[1].toLowerCase()); return k;
+  }
+  function merge(site,sheet){
+    var seen={};
+    return site.concat(sheet||[]).filter(function(o){
+      var k=keys(o); if(k.some(function(x){return seen[x];})) return false;
+      k.forEach(function(x){seen[x]=1;}); return true;
+    });
+  }
+  function ready(rows){
+    rows.forEach(function(o){o._d=pDate(o.date||"");});
+    return rows.sort(function(a,b){return (b._d||0)-(a._d||0);});
+  }
   var both=null;
   function loadBoth(){
     if(both) return both;
-    both=Promise.all([fetchOne(BB_CONFIG.currentAffairsCsv),fetchOne(BB_CONFIG.mapsCsv)]).then(function(r){
+    both=Promise.all([fetchOne(BB_CONFIG.currentAffairsCsv),fetchOne(BB_CONFIG.mapsCsv),fetchSite()]).then(function(r){
       var res={ca:null,maps:null,err:false};
+      var site=r.pop();
       r.forEach(function(rows,i){
         if(rows==="error"){res.err=true;return;} if(!rows) return;
         var isMap=rows.head.indexOf("image link")>-1||(rows.head.indexOf("title")>-1&&rows.head.indexOf("headline")<0);
         var isCa=rows.head.indexOf("headline")>-1;
         var key=isMap?"maps":isCa?"ca":(i?"maps":"ca");
-        rows.forEach(function(o){o._d=pDate(o.date);});
-        rows.sort(function(a,b){return (b._d||0)-(a._d||0);});
-        res[key]=rows;
+        res[key]=ready(rows);
       });
+      if(site.length) res.ca=ready(merge(site,res.ca));
       return res;
     });
     return both;
